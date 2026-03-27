@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sofiya ❤️ Shadab</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    background: black;
+}
+
+/* Background */
+.bg {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.ibb.co/4ZzK9pG4/sofiya.jpg') no-repeat center/cover;
+    filter: blur(8px);
+    z-index: 0;
+}
+
+/* Overlay */
+.overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+/* Content */
+.content {
+    position: relative;
+    z-index: 2;
+    top: 80px;
+}
+
+/* Photo */
+.photo {
+    width: 180px;
+    border-radius: 50%;
+    border: 4px solid white;
+    animation: pulse 2s infinite;
+}
+
+/* Heartbeat */
+@keyframes pulse {
+    0% {transform: scale(1);}
+    50% {transform: scale(1.1);}
+    100% {transform: scale(1);}
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 40px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    margin-top: 20px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* Secret */
+#secret {
+    display: none;
+    margin-top: 20px;
+    font-size: 22px;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {transform: translateY(-10vh);}
+    100% {transform: translateY(110vh);}
+}
+
+/* Login */
+#login {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff4d6d, #6a00f4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+    <h2>Enter Password 🔐</h2>
+    <input type="password" id="pass">
+    <button onclick="checkPass()">Unlock 💖</button>
+</div>
+
+<!-- MAIN -->
+<div id="main" style="display:none;">
+    <div class="bg"></div>
+    <div class="overlay"></div>
+
+    <div class="content">
+        <img src="https://i.ibb.co/4ZzK9pG4/sofiya.jpg" class="photo">
+
+        <h1>Sofiya ❤️ Shadab</h1>
+        <p>You are my queen 👑💖</p>
+
+        <button onclick="showSecret()">Click for Love 💌</button>
+
+        <div id="secret">
+            Sofiya, tum meri life ka sabse beautiful hissa ho ❤️  
+            I Love You Forever 😘
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* Password */
+function checkPass() {
+    let pass = document.getElementById("pass").value;
+    if(pass === "shadab") {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("main").style.display = "block";
+    } else {
+        alert("Wrong Password ❌");
+    }
+}
+
+/* Secret */
+function showSecret() {
+    document.getElementById("secret").style.display = "block";
+}
+
+/* Hearts */
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 20 + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 200);
+
+</script>
+
+</body>
+</html>
